@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Académico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Página de Login -->
+    <div id="loginPage" class="min-vh-100 d-flex align-items-center justify-content-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-5 col-md-7 col-sm-9">
+                    <div class="login-card card shadow-lg border-0 rounded-4">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-5">
+                                <div class="logo-container mb-4">
+                                    <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                                </div>
+                                <h1 class="h3 fw-bold text-dark mb-2">Sistema Académico</h1>
+                                <p class="text-muted mb-0">Inicia sesión para continuar</p>
+                            </div>
+                            <form id="loginForm">
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold text-muted small text-uppercase">
+                                        <i class="fas fa-user me-2"></i>Usuario
+                                    </label>
+                                    <input type="text" id="loginUsername" class="form-control form-control-lg rounded-3" required placeholder="Ingresa tu usuario">
+                                </div>
+                                <div class="mb-5">
+                                    <label class="form-label fw-semibold text-muted small text-uppercase">
+                                        <i class="fas fa-lock me-2"></i>Contraseña
+                                    </label>
+                                    <input type="password" id="loginPassword" class="form-control form-control-lg rounded-3" required placeholder="Ingresa tu contraseña">
+                                </div>
+                                <button type="submit" id="loginBtn" class="btn btn-primary btn-lg w-100 rounded-3 fw-semibold text-white shadow-lg btn-3d">
+                                    <span id="loginBtnText">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión
+                                    </span>
+                                    <span id="loginBtnLoader" class="d-none">
+                                        <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Cargando...
+                                    </span>
+                                </button>
+                            </form>
+                            <div id="loginError" class="alert alert-danger mt-4 d-none fade-in"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Principal (Dashboard) -->
+    <div id="dashboardPage" class="d-none">
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+                    <i class="fas fa-graduation-cap text-primary me-2 fa-lg"></i>
+                    <span class="ms-2">Sistema Académico</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3" id="navTabs">
+                        <li class="nav-item">
+                            <button class="nav-link active" data-tab="inicio">
+                                <i class="fas fa-home me-2"></i>Inicio
+                            </button>
+                        </li>
+                        <li class="nav-item" id="navEstudiantes">
+                            <button class="nav-link" data-tab="estudiantes">
+                                <i class="fas fa-user-graduate me-2"></i>Estudiantes
+                            </button>
+                        </li>
+                        <li class="nav-item" id="navProfesores">
+                            <button class="nav-link" data-tab="profesores">
+                                <i class="fas fa-chalkboard-teacher me-2"></i>Profesores
+                            </button>
+                        </li>
+                        <li class="nav-item" id="navAsignaturas">
+                            <button class="nav-link" data-tab="asignaturas">
+                                <i class="fas fa-book me-2"></i>Asignaturas
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" data-tab="calificaciones">
+                                <i class="fas fa-star me-2"></i>Calificaciones
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <div class="me-3 text-end">
+                            <small class="text-muted d-block mb-1">Bienvenido,</small>
+                            <span id="userName" class="fw-semibold text-dark"></span>
+                            <span id="userRole" class="badge bg-primary ms-2"></span>
+                        </div>
+                        <button id="logoutBtn" class="btn btn-outline-danger rounded-3 btn-sm">
+                            <i class="fas fa-sign-out-alt me-1"></i>Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid px-4 py-5">
+            <!-- Inicio -->
+            <div id="tab-inicio" class="tab-content active">
+                <div class="row mb-4">
+                    <div class="col">
+                        <h2 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-tachometer-alt text-primary me-3"></i>Dashboard
+                        </h2>
+                        <p class="text-muted mt-2">Resumen general del sistema académico</p>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card shadow-sm border-0 rounded-4 h-100 stat-card">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted small text-uppercase fw-semibold mb-1">Estudiantes</p>
+                                        <h3 id="countEstudiantes" class="display-4 fw-bold text-dark mb-0">0</h3>
+                                    </div>
+                                    <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle">
+                                        <i class="fas fa-user-graduate fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card shadow-sm border-0 rounded-4 h-100 stat-card">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted small text-uppercase fw-semibold mb-1">Profesores</p>
+                                        <h3 id="countProfesores" class="display-4 fw-bold text-dark mb-0">0</h3>
+                                    </div>
+                                    <div class="icon-box bg-success bg-opacity-10 text-success rounded-circle">
+                                        <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card shadow-sm border-0 rounded-4 h-100 stat-card">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted small text-uppercase fw-semibold mb-1">Asignaturas</p>
+                                        <h3 id="countAsignaturas" class="display-4 fw-bold text-dark mb-0">0</h3>
+                                    </div>
+                                    <div class="icon-box bg-info bg-opacity-10 text-info rounded-circle">
+                                        <i class="fas fa-book fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="card shadow-sm border-0 rounded-4 h-100 stat-card">
+                            <div class="card-body p-4">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <p class="text-muted small text-uppercase fw-semibold mb-1">Calificaciones</p>
+                                        <h3 id="countCalificaciones" class="display-4 fw-bold text-dark mb-0">0</h3>
+                                    </div>
+                                    <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-circle">
+                                        <i class="fas fa-star fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estudiantes -->
+            <div id="tab-estudiantes" class="tab-content d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                    <div>
+                        <h2 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-user-graduate text-primary me-3"></i>Estudiantes
+                        </h2>
+                    </div>
+                    <button class="btn btn-primary rounded-3 btn-3d" id="btnAddEstudiante">
+                        <i class="fas fa-plus me-2"></i>Nuevo Estudiante
+                    </button>
+                </div>
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="tableEstudiantes">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombres</th>
+                                        <th>Apellidos</th>
+                                        <th>Documento</th>
+                                        <th>Correo</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyEstudiantes"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profesores -->
+            <div id="tab-profesores" class="tab-content d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                    <div>
+                        <h2 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-chalkboard-teacher text-primary me-3"></i>Profesores
+                        </h2>
+                    </div>
+                    <button class="btn btn-primary rounded-3 btn-3d" id="btnAddProfesor">
+                        <i class="fas fa-plus me-2"></i>Nuevo Profesor
+                    </button>
+                </div>
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="tableProfesores">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombres</th>
+                                        <th>Apellidos</th>
+                                        <th>Documento</th>
+                                        <th>Correo</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyProfesores"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asignaturas -->
+            <div id="tab-asignaturas" class="tab-content d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                    <div>
+                        <h2 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-book text-primary me-3"></i>Asignaturas
+                        </h2>
+                    </div>
+                    <button class="btn btn-primary rounded-3 btn-3d" id="btnAddAsignatura">
+                        <i class="fas fa-plus me-2"></i>Nueva Asignatura
+                    </button>
+                </div>
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="tableAsignaturas">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th>Créditos</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyAsignaturas"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calificaciones -->
+            <div id="tab-calificaciones" class="tab-content d-none">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                    <div>
+                        <h2 class="fw-bold text-dark mb-0">
+                            <i class="fas fa-star text-primary me-3"></i>Calificaciones
+                        </h2>
+                    </div>
+                    <button class="btn btn-primary rounded-3 btn-3d" id="btnAddCalificacion">
+                        <i class="fas fa-plus me-2"></i>Nueva Calificación
+                    </button>
+                </div>
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-body p-4">
+                        <div class="table-responsive" id="calificacionesTableContainer">
+                            <table class="table table-hover align-middle" id="tableCalificaciones">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Estudiante</th>
+                                        <th>Profesor</th>
+                                        <th>Asignatura</th>
+                                        <th>Nota</th>
+                                        <th>Observación</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyCalificaciones"></tbody>
+                            </table>
+                        </div>
+                        <div id="estudianteCalificacionesContainer" class="d-none">
+                            <!-- Contenedor para calificaciones de estudiante -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="mainModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-0 px-4 pt-4 pb-2">
+                    <h5 class="modal-title fw-bold text-dark" id="modalTitle"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body px-4 pb-4" id="modalBody"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
